@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each rooted component is an increasing tree, its labels form an integer interval, and the components are ordered by their root labels.",
+      "id": "priority-forest",
+      "lean_fragment": "Relation.EqvGen (fun a b => parent b = some a) u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The elements of $\\Pi(n)$ are priority forests on $\\{0,1,\\ldots,n\\}$ together with an adjoined greatest element $\\hat{1}$.",
+      "id": "priority-lattice-order",
+      "lean_fragment": "abbrev LilloRosasPi (n : ℕ) := WithTop (LilloRosasPriorityForest n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We could also modify this question and ask the number $\\theta_n$ of principal filters of $\\Pi(n)$ (this is, intervals of the form $[P,\\hat{1}]$) that are isomorphic to $\\Pi(m)$ with $m\\leq n$.",
+      "id": "principal-filter-count",
+      "lean_fragment": "Nat.card {P : LilloRosasPi n // ∃ m : ℕ, m ≤ n ∧ Nonempty (Set.Ici P ≃o LilloRosasPi m)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This formula is the left-factorial interpretation of the data $2,4,10,34,154,874,\\ldots$ beginning at $n=1$.",
+      "id": "data-compatible-left-factorial",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → lilloRosasTheta n = ∑ k ∈ Finset.range (n + 1), k.factorial",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c635db83a5301284dcfe83a60ff40a41abe8ad4",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the exact count for every positive size as the sum of factorials from 0 through n. The range follows the authors’ data, and the manuscript preserves the original printed expression for comparison.",
+      "credit": "Adrián Lillo and Mercedes Rosas posed the question in The Priority Lattice, arXiv:2603.28905v1 (2026), §6 item 3, second question. TrureTuring PrincipalFilters.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full counting theorem.",
+      "motivation": "Lillo and Rosas observed the values 2, 4, 10, 34, 154, 874 when counting upper intervals that reproduce a priority lattice. They asked whether the sequence follows the left factorials.",
+      "statement": "For every integer $n\\ge 1$, let $\\theta_n$ count the principal filters $[P,\\hat{1}]$ of $\\Pi(n)$ that are order-isomorphic to $\\Pi(m)$ for some integer $0\\le m\\le n$. Is $\\theta_n=\\sum_{k=0}^{n}k!$ for all $n\\ge 1$? This formula is the left-factorial interpretation of the data $2,4,10,34,154,874,\\ldots$ beginning at $n=1$.",
+      "title": "Lillo–Rosas Question 3 on principal filters of the priority lattice"
+    },
+    "zh": {
+      "contribution": "题面将每个正整数 n 的计数写为从 0 到 n 的阶乘和。求和范围与作者所列数据一致，冻结稿同时保留原印公式。",
+      "credit": "Adrián Lillo 与 Mercedes Rosas 在 2026 年首版预印本《The Priority Lattice》§6 第 3 项第二问提出此题。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 PrincipalFilters.result 给出完整形式化证明。",
+      "motivation": "Lillo 与 Rosas 计算了与某个优先格序同构的上区间个数，得到 2、4、10、34、154、874，并询问这些计数是否遵循左阶乘数列。",
+      "statement": "对每个整数 $n\\ge 1$，令 $\\theta_n$ 为 $\\Pi(n)$ 中与某个 $\\Pi(m)$（整数 $0\\le m\\le n$）序同构的主滤子 $[P,\\hat{1}]$ 的个数。是否对所有 $n\\ge 1$ 都有 $\\theta_n=\\sum_{k=0}^{n}k!$？该公式是从 $n=1$ 开始的原文数据 $2,4,10,34,154,874,\\ldots$ 所对应的左阶乘解释。",
+      "title": "Lillo–Rosas 问题 3 关于优先格主滤子的计数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-120818-4961-LilloRosasPriorityLatticePrincipalFilters",
+  "review_scope": {
+    "boundary_cases": "Π(0) is the two-element chain. The bottom filter qualifies using m = n. Coatoms qualify using m = 0. The top singleton has no witness.",
+    "correspondence": {
+      "conclusion": "The number of precisely those principal filters is Σ_{k=0}^n k! for every n ≥ 1.",
+      "correspondence": "A unique parent map describes each source forest. A principal filter determines its least element, giving the bijection from qualifying P. The authors’ sequence fixes which sum their left-factorial suggestion describes.",
+      "definitions": "Use parent functions on Fin (n + 1), with a strictly smaller parent when present and interval connectivity classes. Order forests by edge inclusion, adjoin top, and take induced upper intervals.",
+      "hypotheses": "The formula is stated for n ≥ 1. A witness is any natural 0 ≤ m ≤ n, consistent with the paper’s nonnegative convention and coatom filters.",
+      "reviewer": "site-review-oZyQRrmEqLElyP37lV7Cq-O4AblneEAhY61arOVhTrI",
+      "scope": "The second question in §6 item 3 asks for the principal-filter count. The first question counts principal ideals. Items 1, 2, and 4 concern minimal cycle factorizations, flag quasisymmetric functions, and sublattice dismantling respectively.",
+      "source_statement": "Adrián Lillo and Mercedes Rosas, The Priority Lattice, arXiv:2603.28905v1, §6 item 3, second question, pp. 24–25, with priority forests and lattice order from §2.1 and §3.1."
+    },
+    "dependencies": "Target imports Mathlib. The subsequently verified proof uses the parent-preserving order isomorphism and the fixed TrureTuring declaration PrincipalFilters.result.",
+    "domains": "Natural n ≥ 1, natural m ≤ n, labels 0 through n, finite lattices of forests with adjoined top, and induced upper intervals.",
+    "nonvacuity": "The n = 1 lattice is a three-element chain, with two qualifying filters. The first six sums agree with the reported data.",
+    "preparer": "site-publication-9c635db83a5301284dcfe83a60ff40a41abe8ad4",
+    "reviewer": "site-review-oZyQRrmEqLElyP37lV7Cq-O4AblneEAhY61arOVhTrI",
+    "source_sha256": "479baccc16d0816cbb8430c663c9c2c28c98cf7e78d4582839727747e410bebd",
+    "target_digest": "8659994353a387cd8dd41fb6fe28e416718e54f6f15cd7e2c27833dfbe82662b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adrián Lillo",
+      "Mercedes Rosas"
+    ],
+    "locator": "arXiv:2603.28905v1, §6 item 3, second question (pp. 24–25); priority forests in §2.1 and priority lattice in §3.1.",
+    "path": "README.md",
+    "prior_credit": "Adrián Lillo and Mercedes Rosas posed the counting question and gave the sequence 2,4,10,34,154,874 with an OEIS A003422 suggestion. The printed sum has mismatched indices and an upper bound n−1. At the fixed TrureTuring revision, PrincipalFilters.result proves claimTheta for every n ≥ 1 with m ranging over 0 ≤ m ≤ n and sum from k = 0 through n. The proof characterizes precisely the qualifying forests as singleton prefixes followed by one increasing tree and counts them by factorials. The internal theta_sum proves the corresponding core count even at n = 0.",
+    "revision": "9c635db83a5301284dcfe83a60ff40a41abe8ad4",
+    "sha256": "479baccc16d0816cbb8430c663c9c2c28c98cf7e78d4582839727747e410bebd"
+  },
+  "source_digest": "479baccc16d0816cbb8430c663c9c2c28c98cf7e78d4582839727747e410bebd",
+  "sources": {
+    "README.md": {
+      "sha256": "479baccc16d0816cbb8430c663c9c2c28c98cf7e78d4582839727747e410bebd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Interval.Set.OrderIso\nimport Mathlib.SetTheory.Cardinal.NatCard\nimport Mathlib.Data.Nat.Factorial.BigOperators\nimport Mathlib.Order.WithBot\n\n/-- A priority forest on the labels 0 through n, encoded by its parents.\nThe equivalence relation generated by the parent edges describes connected components. -/\nstructure LilloRosasPriorityForest (n : ℕ) where\n  parent : Fin (n + 1) → Option (Fin (n + 1))\n  increasing : ∀ v p, parent v = some p → p < v\n  intervals : ∀ u v w : Fin (n + 1), u ≤ v → v ≤ w →\n    Relation.EqvGen (fun a b => parent b = some a) u w →\n    Relation.EqvGen (fun a b => parent b = some a) u v\n\n/-- Each edge is written with the parent first and the child second. -/\ndef LilloRosasPriorityForest.edges {n : ℕ} (forest : LilloRosasPriorityForest n) :\n    Set (Fin (n + 1) × Fin (n + 1)) :=\n  {edge | forest.parent edge.2 = some edge.1}\n\nprivate theorem lilloRosasEdgesInjective {n : ℕ} :\n    Function.Injective (@LilloRosasPriorityForest.edges n) := by\n  intro first second sameEdges\n  have sameParent : first.parent = second.parent := by\n    funext vertex\n    cases firstParent : first.parent vertex with\n    | none =>\n      cases secondParent : second.parent vertex with\n      | none => rfl\n      | some p =>\n        have member : (p, vertex) ∈ second.edges := secondParent\n        rw [← sameEdges] at member\n        change first.parent vertex = some p at member\n        rw [firstParent] at member\n        cases member\n    | some p =>\n      have member : (p, vertex) ∈ first.edges := firstParent\n      rw [sameEdges] at member\n      exact (show second.parent vertex = some p from member).symm\n  cases first\n  cases second\n  cases sameParent\n  rfl\n\ninstance (n : ℕ) : PartialOrder (LilloRosasPriorityForest n) :=\n  PartialOrder.lift LilloRosasPriorityForest.edges lilloRosasEdgesInjective\n\n/-- The priority lattice Π(n), ordered by edge inclusion with one extra greatest element. -/\nabbrev LilloRosasPi (n : ℕ) := WithTop (LilloRosasPriorityForest n)\n\n/-- The number of principal filters isomorphic to some Π(m), including m = 0. -/\nnoncomputable def lilloRosasTheta (n : ℕ) : ℕ :=\n  Nat.card {P : LilloRosasPi n // ∃ m : ℕ, m ≤ n ∧ Nonempty (Set.Ici P ≃o LilloRosasPi m)}\n\n/-- Lillo and Rosas, arXiv:2603.28905v1, §6 item 3, second question.\nThe formula uses the endpoints indicated by the authors' displayed data. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → lilloRosasTheta n = ∑ k ∈ Finset.range (n + 1), k.factorial\n",
+    "state": "preparing",
+    "target_digest": "8659994353a387cd8dd41fb6fe28e416718e54f6f15cd7e2c27833dfbe82662b"
+  },
+  "target_id": "proposition"
+}

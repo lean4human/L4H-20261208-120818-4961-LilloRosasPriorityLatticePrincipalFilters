@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An isolated vertex is a valid one-vertex component.",
+      "clause": "priority-forest",
+      "conclusion": "The components are precisely the increasing trees on consecutive integer intervals. Ordering their disjoint intervals by their minimum labels recovers the order by roots.",
+      "definitions": "Each vertex has zero or one parent. Strictly decreasing parent chains terminate at the root, so the connected components are rooted trees. EqvGen is connectivity, and the intervals field is convexity of each component.",
+      "dependencies": "Lean Fin, Option and Relation.EqvGen.",
+      "hypotheses": "The vertex set is Fin (n + 1), and a parent must have a smaller label than its child.",
+      "nonvacuity": "The parent map with every value none yields the forest of singleton components at every size.",
+      "quantifiers": "Every forest on labels 0 through n, every parent edge, and every intermediate label between connected endpoints.",
+      "scope_and_credit": "Adrián Lillo and Mercedes Rosas, The Priority Lattice, arXiv:2603.28905v1, §2.1, pp. 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the only forest has one vertex. Together with the adjoined top this forms a two-element chain.",
+      "clause": "priority-lattice-order",
+      "conclusion": "The induced order is precisely the priority lattice order. Order isomorphisms also preserve any lattice operations determined by this order.",
+      "definitions": "The parent-first edge set determines the parent map. PartialOrder.lift uses edge inclusion on forests, and WithTop adjoins the greatest element.",
+      "dependencies": "Mathlib Set, PartialOrder.lift and WithTop.",
+      "hypotheses": "Forests use the increasing and interval conditions of §2.1.",
+      "nonvacuity": "The forest with empty edge set gives the bottom, distinct from the adjoined top.",
+      "quantifiers": "Every priority forest and the one adjoined element at each natural n.",
+      "scope_and_credit": "Lillo and Rosas, §3.1, pp. 4–6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom filter qualifies with m = n. The singleton top filter has no witness, since Π(m) contains at least a forest and top for every m.",
+      "clause": "principal-filter-count",
+      "conclusion": "The subtype counts precisely the principal filters in the second question, including the count of two-element coatom filters isomorphic to Π(0).",
+      "definitions": "Set.Ici P is the induced upper interval [P, top]. Nat.card counts qualifying P once via the subtype, and ≃o requires an order isomorphism.",
+      "dependencies": "Mathlib Set.Ici, OrderIso and Nat.card.",
+      "hypotheses": "The paper takes n and m to be nonnegative in §2. The positive lower bound on m in §6 item 3 belongs to its first question on ideals.",
+      "nonvacuity": "At n = 1 the whole lattice and the two-element filter of the unique priority tree give count 2. The authors’ linked notebook tests Π(rank − 1) for filters of positive rank, including Π(0).",
+      "quantifiers": "For each n the count ranges over every P of Π(n), with the existence of a natural witness m ≤ n.",
+      "scope_and_credit": "Lillo and Rosas, §6 item 3, second question, pp. 24–25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest requested n is 1, and its two qualifying filters give 0! + 1! = 2.",
+      "clause": "data-compatible-left-factorial",
+      "conclusion": "The frozen equality captures the sequence interpretation in the paper. Sum through n yields 2, 4, 10, 34, 154, 874. Repairing the dummy variable alone yields 1, 2, 4, 10, 34, 154.",
+      "definitions": "Finset.range (n + 1) lists 0 through n. The result equals left factorial !(n + 1), using the OEIS sequence cited by the authors.",
+      "dependencies": "Mathlib natural factorial and finite sums. The full proof imports PrincipalFilters.result at TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The published v1 question gives the sequence starting with the n = 1 count. The frozen source preserves the printed sum with index i, term k!, and endpoint n − 1.",
+      "nonvacuity": "The equality covers every positive size and the source’s first six values.",
+      "quantifiers": "Every natural n ≥ 1. The factorial sum includes every k from 0 through n.",
+      "scope_and_credit": "Lillo and Rosas posed the count and suggested the left-factorial sequence in 2026. The fixed TrureTuring theorem supplies the full later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8edd6982b646843b3c653abef28d056f88a7e5da1a01b91ed51ad1f01d6ccd22",
+  "repository": "lean4human/L4H-20261208-120818-4961-LilloRosasPriorityLatticePrincipalFilters",
+  "reviewer_operation": "site-review-oZyQRrmEqLElyP37lV7Cq-O4AblneEAhY61arOVhTrI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the priority forests, lattice order, exact range and cardinality of the upper intervals, and the numerical formula in the second question. The authors use nonnegative indices in §2 and give the positive-size sequence in §6. At n = 1 the two-element coatom filter supplies the second count through Π(0). The frozen manuscript explicitly preserves the mismatched printed indices and upper endpoint. Independent compilation of the fixed target and its proof checked the claimed equality for the full quantified range.",
+  "source_digest": "479baccc16d0816cbb8430c663c9c2c28c98cf7e78d4582839727747e410bebd",
+  "target_id": "proposition"
+}

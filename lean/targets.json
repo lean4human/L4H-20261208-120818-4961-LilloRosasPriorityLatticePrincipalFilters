@@ -24,6 +24,30 @@
           "value": "该问题寻求优先格中与较小优先格同构的上区间的精确计数，将递增区间森林的格结构与左阶乘数列联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Π(0) is the two-element chain. The bottom filter qualifies using m = n. Coatoms qualify using m = 0. The top singleton has no witness.",
+        "correspondence": {
+          "conclusion": "The number of precisely those principal filters is Σ_{k=0}^n k! for every n ≥ 1.",
+          "correspondence": "A unique parent map describes each source forest. A principal filter determines its least element, giving the bijection from qualifying P. The authors’ sequence fixes which sum their left-factorial suggestion describes.",
+          "definitions": "Use parent functions on Fin (n + 1), with a strictly smaller parent when present and interval connectivity classes. Order forests by edge inclusion, adjoin top, and take induced upper intervals.",
+          "hypotheses": "The formula is stated for n ≥ 1. A witness is any natural 0 ≤ m ≤ n, consistent with the paper’s nonnegative convention and coatom filters.",
+          "reviewer": "site-review-oZyQRrmEqLElyP37lV7Cq-O4AblneEAhY61arOVhTrI",
+          "scope": "The second question in §6 item 3 asks for the principal-filter count. The first question counts principal ideals. Items 1, 2, and 4 concern minimal cycle factorizations, flag quasisymmetric functions, and sublattice dismantling respectively.",
+          "source_statement": "Adrián Lillo and Mercedes Rosas, The Priority Lattice, arXiv:2603.28905v1, §6 item 3, second question, pp. 24–25, with priority forests and lattice order from §2.1 and §3.1."
+        },
+        "dependencies": "Target imports Mathlib. The subsequently verified proof uses the parent-preserving order isomorphism and the fixed TrureTuring declaration PrincipalFilters.result.",
+        "domains": "Natural n ≥ 1, natural m ≤ n, labels 0 through n, finite lattices of forests with adjoined top, and induced upper intervals.",
+        "evidence": {
+          "audit_sha256": "1a4a2309bb6b7fa8ee01b7121035f54376b16bf2ed1de2467dfd5c68c22d0f04",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8edd6982b646843b3c653abef28d056f88a7e5da1a01b91ed51ad1f01d6ccd22"
+        },
+        "nonvacuity": "The n = 1 lattice is a three-element chain, with two qualifying filters. The first six sums agree with the reported data.",
+        "preparer": "site-publication-9c635db83a5301284dcfe83a60ff40a41abe8ad4",
+        "reviewer": "site-review-oZyQRrmEqLElyP37lV7Cq-O4AblneEAhY61arOVhTrI",
+        "source_sha256": "479baccc16d0816cbb8430c663c9c2c28c98cf7e78d4582839727747e410bebd",
+        "target_digest": "8659994353a387cd8dd41fb6fe28e416718e54f6f15cd7e2c27833dfbe82662b"
+      },
       "source": {
         "authors": [
           "Adrián Lillo",
@@ -35,7 +59,7 @@
         "revision": "9c635db83a5301284dcfe83a60ff40a41abe8ad4",
         "sha256": "479baccc16d0816cbb8430c663c9c2c28c98cf7e78d4582839727747e410bebd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8659994353a387cd8dd41fb6fe28e416718e54f6f15cd7e2c27833dfbe82662b"
     }
   }
