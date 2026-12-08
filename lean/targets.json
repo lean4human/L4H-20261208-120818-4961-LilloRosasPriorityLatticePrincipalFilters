@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-120818-4961-LilloRosasPriorityLatticePrincipalFilters",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, let $\\theta_n$ count the principal filters $[P,\\hat{1}]$ of $\\Pi(n)$ that are order-isomorphic to $\\Pi(m)$ for some integer $0\\le m\\le n$. Is $\\theta_n=\\sum_{k=0}^{n}k!$ for all $n\\ge 1$? This formula is the left-factorial interpretation of the data $2,4,10,34,154,874,\\ldots$ beginning at $n=1$.",
+          "title": "Lillo–Rosas Question 3 on principal filters of the priority lattice",
+          "value": "The question seeks an exact enumeration of the upper intervals of a priority lattice that reproduce a smaller priority lattice. It connects the lattice structure of increasing interval forests with the left-factorial sequence."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $\\theta_n$ 为 $\\Pi(n)$ 中与某个 $\\Pi(m)$（整数 $0\\le m\\le n$）序同构的主滤子 $[P,\\hat{1}]$ 的个数。是否对所有 $n\\ge 1$ 都有 $\\theta_n=\\sum_{k=0}^{n}k!$？该公式是从 $n=1$ 开始的原文数据 $2,4,10,34,154,874,\\ldots$ 所对应的左阶乘解释。",
+          "title": "Lillo–Rosas 问题 3 关于优先格主滤子的计数问题",
+          "value": "该问题寻求优先格中与较小优先格同构的上区间的精确计数，将递增区间森林的格结构与左阶乘数列联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adrián Lillo",
+          "Mercedes Rosas"
+        ],
+        "locator": "arXiv:2603.28905v1, §6 item 3, second question (pp. 24–25); priority forests in §2.1 and priority lattice in §3.1.",
+        "path": "README.md",
+        "prior_credit": "Adrián Lillo and Mercedes Rosas posed the counting question and gave the sequence 2,4,10,34,154,874 with an OEIS A003422 suggestion. The printed sum has mismatched indices and an upper bound n−1. At the fixed TrureTuring revision, PrincipalFilters.result proves claimTheta for every n ≥ 1 with m ranging over 0 ≤ m ≤ n and sum from k = 0 through n. The proof characterizes precisely the qualifying forests as singleton prefixes followed by one increasing tree and counts them by factorials. The internal theta_sum proves the corresponding core count even at n = 0.",
+        "revision": "9c635db83a5301284dcfe83a60ff40a41abe8ad4",
+        "sha256": "479baccc16d0816cbb8430c663c9c2c28c98cf7e78d4582839727747e410bebd"
+      },
+      "state": "preparing",
+      "target_digest": "8659994353a387cd8dd41fb6fe28e416718e54f6f15cd7e2c27833dfbe82662b"
+    }
+  }
 }
